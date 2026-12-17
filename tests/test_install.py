@@ -83,6 +83,21 @@ class InstallTests(unittest.TestCase):
         s = json.loads((self.L / "settings.json").read_text())
         self.assertEqual(s, {"attribution": {"commit": "x", "pr": "y"}})
 
+    def test_antigravity_skills_manifest_and_t3_hooks_link(self):
+        cfg = self.home / ".gemini" / "config"
+        cfg.mkdir(parents=True)
+        (cfg / "skills.json").write_text(json.dumps({"entries": [{"path": "team/skills"}]}))
+        t3 = self.home / ".t3" / "userdata" / "providers" / "antigravity" / "abc" / "config"
+        t3.mkdir(parents=True)
+        self.install("--only", "antigravity")
+        sj = json.loads((cfg / "skills.json").read_text())
+        self.assertEqual(sj["entries"], [{"path": "team/skills"}, {"path": "~/.agents/skills"}])
+        self.assertEqual(os.readlink(str(t3 / "hooks.json")), str(cfg / "hooks.json"))
+        self.install("--only", "antigravity", "--uninstall")
+        sj = json.loads((cfg / "skills.json").read_text())
+        self.assertEqual(sj["entries"], [{"path": "team/skills"}])
+        self.assertFalse((t3 / "hooks.json").is_symlink())
+
     def test_toml_edge_cases_stay_valid(self):
         cfg = self.C / "config.toml"
         cfg.write_text('  model = "personal"\n[profiles.work]\nmodel = "work"\n')
@@ -124,7 +139,8 @@ class InstallTests(unittest.TestCase):
     def test_partial_uninstall_keeps_shared_resources(self):
         self.install()
         self.assertTrue((self.S / "setup-pstack").exists())
-        self.assertTrue((self.home / ".gemini" / "config" / "skills" / "setup-pstack").exists())
+        sj = json.loads((self.home / ".gemini" / "config" / "skills.json").read_text())
+        self.assertIn({"path": "~/.agents/skills"}, sj["entries"])
         self.install("--only", "claude", "--uninstall")
         self.assertTrue((self.S / "setup-pstack").exists())
         self.assertTrue((self.data / "agent-config" / "pstack").exists())

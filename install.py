@@ -61,6 +61,8 @@ CLAUDE = HOME / ".claude"
 CODEX = Path(os.environ.get("CODEX_HOME", HOME / ".codex"))
 GEMINI = HOME / ".gemini"
 AGENTS_SKILLS = HOME / ".agents" / "skills"
+SKILLS_ENTRY = "~/.agents/skills"
+T3_ANTIGRAVITY_PROFILES = HOME / ".t3" / "userdata" / "providers" / "antigravity"
 
 
 # ---------- small helpers ----------
@@ -201,7 +203,7 @@ def load_json(path):
 def preflight(targets):
     """Refuse to start if a settings file we merge into is unreadable: nothing is half-written."""
     paths = {"claude": [CLAUDE / "settings.json"], "codex": [CODEX / "hooks.json"],
-             "antigravity": [GEMINI / "config" / "hooks.json"]}
+             "antigravity": [GEMINI / "config" / "hooks.json", GEMINI / "config" / "skills.json"]}
     bad = []
     for t in targets:
         for p in paths[t]:
@@ -387,9 +389,9 @@ def skills(uninstall, targets, full):
     if ("codex" in targets or "antigravity" in targets) and (full or not uninstall):
         sync_links(AGENTS_SKILLS, shared)
     if "antigravity" in targets:
-        # Antigravity sessions started by T3 Code (ACP) only read ~/.gemini/config/skills;
-        # the agy CLI reads both and gives this one precedence, so nothing is listed twice.
-        sync_links(GEMINI / "config" / "skills", shared)
+        # ~/.agents/skills is the one place for skills; Antigravity gets it through its
+        # skills.json manifest (see antigravity()). Drop links an older version put here.
+        sync_links(GEMINI / "config" / "skills", [])
     if "claude" in targets:  # pstack comes from the official plugin there
         sync_links(CLAUDE / "skills", own)
 
@@ -577,6 +579,39 @@ def antigravity(uninstall):
         dump_json(path, h)
     elif path.exists():
         remove(path)
+
+    # Skills: register ~/.agents/skills in the personal manifest. T3 Code starts Antigravity
+    # with its own profile that links config/skills.json but not ~/.agents/skills itself.
+    path = GEMINI / "config" / "skills.json"
+    sj = load_json(path)
+    entries = [e for e in sj.get("entries", []) if e.get("path") != SKILLS_ENTRY]
+    m = manifest()
+    added = m.get("antigravity_skills_entry", False)
+    if uninstall:
+        if added:
+            sj["entries"] = entries
+        m.pop("antigravity_skills_entry", None)
+    elif not any(e.get("path") == SKILLS_ENTRY for e in sj.get("entries", [])):
+        sj["entries"] = entries + [{"path": SKILLS_ENTRY}]
+        m["antigravity_skills_entry"] = True
+    if not sj.get("entries"):
+        sj.pop("entries", None)
+    save_manifest(m)
+    if sj:
+        dump_json(path, sj)
+    elif path.exists():
+        remove(path)
+
+    # Hooks: T3 Code's Antigravity profile doesn't link hooks.json, so link it there too.
+    for profile in sorted(T3_ANTIGRAVITY_PROFILES.glob("*/config")):
+        dst = profile / "hooks.json"
+        if uninstall:
+            if dst.is_symlink() and os.readlink(str(dst)) == str(path.parent / "hooks.json"):
+                remove(dst)
+        elif not dst.exists() and not dst.is_symlink():
+            CHANGES.append(str(dst))
+            if not DRY:
+                os.symlink(str(path.parent / "hooks.json"), str(dst))
 
 
 # ---------- daily update ----------

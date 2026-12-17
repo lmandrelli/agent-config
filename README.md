@@ -12,6 +12,7 @@ Philosophy: trust frontier models, add as little prose as possible, and prefer *
 | Model notes | `claude/CLAUDE.md` (static) | `overlays/<model-id>.md`, injected by hook for the active model only | `overlays/gemini-*.md` (static: Antigravity only runs Gemini) |
 | pstack | official plugin `pstack@cursor-plugins`, auto-update on | [backnotprop/pstack](https://github.com/backnotprop/pstack) mirror → `~/.agents/skills`, subagents → `~/.codex/agents/pstack-*.toml` | same mirror via `~/.agents/skills` |
 | Own skills (`skills/`) | `~/.claude/skills` | `~/.agents/skills` | `~/.agents/skills` |
+| Commit attribution | disabled (`attribution` empty, `includeCoAuthoredBy: false`) | account setting, not local: none seen in practice | none seen |
 | Hooks | `SessionStart`, `Stop` | `SessionStart`, `UserPromptSubmit`, `Stop` | `Stop`, `PreToolUse` (`~/.gemini/config/hooks.json`) |
 
 Existing content is never overwritten: instruction files get one block between `agent-config` markers, JSON/TOML settings are merged, and each file is backed up once to `*.agent-config.bak`.

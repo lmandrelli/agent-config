@@ -73,6 +73,16 @@ class InstallTests(unittest.TestCase):
         s = json.loads((self.L / "settings.json").read_text())
         self.assertEqual(s, mine)
 
+    def test_claude_attribution_disabled_and_restored(self):
+        (self.L / "settings.json").write_text(json.dumps({"attribution": {"commit": "x", "pr": "y"}}))
+        self.install("--only", "claude")
+        s = json.loads((self.L / "settings.json").read_text())
+        self.assertEqual(s["attribution"], {"commit": "", "pr": ""})
+        self.assertIs(s["includeCoAuthoredBy"], False)
+        self.install("--only", "claude", "--uninstall")
+        s = json.loads((self.L / "settings.json").read_text())
+        self.assertEqual(s, {"attribution": {"commit": "x", "pr": "y"}})
+
     def test_toml_edge_cases_stay_valid(self):
         cfg = self.C / "config.toml"
         cfg.write_text('  model = "personal"\n[profiles.work]\nmodel = "work"\n')

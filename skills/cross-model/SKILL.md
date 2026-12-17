@@ -5,17 +5,17 @@ description: In T3 Code (only when the delegate_task tool exists), hand agreed i
 
 # Cross-model work in T3 Code
 
-Only when `delegate_task` is available. Never use the `antigravity` provider through T3.
+Only when `delegate_task` is available.
 
 In a multi-model session, Opus or Neon leads (design, decisions, final verification) and Astra is the implementation worker.
 
 | Lead (this session) | Implementation | Second-opinion reviewer |
 | --- | --- | --- |
-| Claude Opus | `codex` / `gpt-6.3-astra` | `codex` / `gpt-6.3-astra` |
+| Claude Opus | `codex` / `gpt-6.3-astra` | `codex` / `gpt-6.3-astra`, or `antigravity` / `gemini-4-neon` |
 | Gemini Neon | `codex` / `gpt-6.3-astra` | `claudeAgent` / `claude-opus-5-5`, `effort: high` |
-| GPT-6.3 Astra | itself | `claudeAgent` / `claude-opus-5-5`, `effort: high` |
+| GPT-6.3 Astra | itself | `claudeAgent` / `claude-opus-5-5`, `effort: high`, or `antigravity` / `gemini-4-neon` |
 
-Always set Astra's `reasoningEffort` explicitly: `high`, `xhigh` for hard problems, `persistent` only when the done check is runnable.
+Always set Astra's `reasoningEffort` explicitly: `high`, `xhigh` for hard problems, `persistent` only when the done check is runnable. Neon reviews at `thought_level: high`.
 
 ## Implementation by Astra
 - For frontend work and large changes, after the design is agreed. Run it in its own worktree.

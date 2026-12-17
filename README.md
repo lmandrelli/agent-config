@@ -66,7 +66,7 @@ python3 -m unittest discover -s tests
 
 ## Cross-model work in T3 Code
 
-In a multi-model session (T3 Code, where `delegate_task` exists), Opus or Neon leads and GPT-6.3 Astra implements: `skills/cross-model` says how to hand agreed work to an Astra worker with an explicit effort and a runnable done check, then verify it, and how to add one reviewer from another vendor to design reviews and pstack `interrogate` panels. A Codex-only session keeps the full pstack (skills in `~/.agents/skills`, `pstack-*` agents, `inherit-parent` roles). The Antigravity provider is never used through T3.
+In a multi-model session (T3 Code, where `delegate_task` exists), Opus or Neon leads and GPT-6.3 Astra implements: `skills/cross-model` says how to hand agreed work to an Astra worker with an explicit effort and a runnable done check, then verify it, and how to add one reviewer from another vendor to design reviews and pstack `interrogate` panels. A Codex-only session keeps the full pstack (skills in `~/.agents/skills`, `pstack-*` agents, `inherit-parent` roles). Neon can also be the second-opinion reviewer through T3's `antigravity` provider (allowed on personal plans since Google's FAQ update: unmodified `agy`, no OAuth reuse).
 
 ## Effort defaults (Dec 2026 evidence)
 - **Opus 5.5**: medium by default; high for unfamiliar code, infra and migrations; xhigh for hard or unattended work. Avoid max.

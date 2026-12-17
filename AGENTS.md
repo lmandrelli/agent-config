@@ -12,7 +12,10 @@
 - Smallest change that meets the task: no new abstractions, files, or refactors it didn't ask for.
 
 ## Commits
-- Use Conventional Commits (`type(scope): summary`). The body describes the changes and, when there were any, the decisions taken and why.
+- Conventional Commits (`type(scope): summary`). The body describes the changes and, when there were any, the decisions taken and why. CI and tooling-only changes are `chore`.
+- One commit per logical change that builds and passes its checks on its own; keep refactors and formatting apart from behavior changes.
+- On long tasks, commit at the end of each verified step and cite the SHA in `decisions.tsv`. Fold fixes to unpushed work into the commit they fix (`git commit --fixup`, `git rebase --autosquash`); once pushed, add a new commit.
+- Commit and push without asking. Ask first only before a critical or hard-to-undo push (force-push, protected or deployed branch, release). The repo's own conventions win.
 
 ## Keep state outside the conversation
 - On multi-step work, record decisions and constraints as you make them in `decisions.tsv` at the repo root (git-ignored; pstack `show-me-your-work` format), and keep the plan in the todo list.

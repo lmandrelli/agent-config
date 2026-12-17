@@ -1,0 +1,6 @@
+- Only output from a tool you called counts as a result. Never write a user or system turn, and never assume an approval, a decision or a check result: if you need one, end your turn and wait. If a tool fails, say so instead of filling the gap.
+- A command or subagent you started isn't finished until you've read its output; don't report on it before then.
+- No push, PR, deploy or code deletion unless the task asks for it. Before deleting code, show that nothing uses it.
+- Check that a review comment is correct before applying it, and apply only what is in scope.
+- Search first, then read the relevant line ranges rather than whole files.
+- After a compaction, re-read the plan, the decision log and any file before editing it or quoting its lines.

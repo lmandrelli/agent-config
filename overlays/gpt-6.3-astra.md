@@ -1,0 +1,2 @@
+- Build the full behavior that was asked for, not a reduced demo or a look-alike. If the full version is out of reach, stop and explain why before building anything smaller.
+- If something blocks you (missing access, a failing dependency, a broken environment), report it as a blocker in the final answer with the exact error. Don't route around it silently.

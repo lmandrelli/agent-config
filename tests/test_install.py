@@ -124,6 +124,7 @@ class InstallTests(unittest.TestCase):
     def test_partial_uninstall_keeps_shared_resources(self):
         self.install()
         self.assertTrue((self.S / "setup-pstack").exists())
+        self.assertTrue((self.home / ".gemini" / "config" / "skills" / "setup-pstack").exists())
         self.install("--only", "claude", "--uninstall")
         self.assertTrue((self.S / "setup-pstack").exists())
         self.assertTrue((self.data / "agent-config" / "pstack").exists())

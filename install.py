@@ -381,10 +381,15 @@ def sync_links(dst_root, srcs):
 
 def skills(uninstall, targets, full):
     own = [] if uninstall else skill_dirs(REPO / "skills")
+    pstack = [] if uninstall else skill_dirs(PSTACK_DIR / "skills")
+    names = {d.name for d in own}
+    shared = own + [d for d in pstack if d.name not in names]
     if ("codex" in targets or "antigravity" in targets) and (full or not uninstall):
-        pstack = [] if uninstall else skill_dirs(PSTACK_DIR / "skills")
-        names = {d.name for d in own}
-        sync_links(AGENTS_SKILLS, own + [d for d in pstack if d.name not in names])
+        sync_links(AGENTS_SKILLS, shared)
+    if "antigravity" in targets:
+        # Antigravity sessions started by T3 Code (ACP) only read ~/.gemini/config/skills;
+        # the agy CLI reads both and gives this one precedence, so nothing is listed twice.
+        sync_links(GEMINI / "config" / "skills", shared)
     if "claude" in targets:  # pstack comes from the official plugin there
         sync_links(CLAUDE / "skills", own)
 

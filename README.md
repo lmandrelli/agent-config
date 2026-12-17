@@ -68,6 +68,10 @@ python3 -m unittest discover -s tests
 
 In a multi-model session (T3 Code, where `delegate_task` exists), Opus or Neon leads and GPT-6.3 Astra implements: `skills/cross-model` says how to hand agreed work to an Astra worker with an explicit effort and a runnable done check, then verify it, and how to add one reviewer from another vendor to design reviews and pstack `interrogate` panels. A Codex-only session keeps the full pstack (skills in `~/.agents/skills`, `pstack-*` agents, `inherit-parent` roles). pstack skills are explicit-only and a `$poteto-mode` mention typed in a prompt is not resolved by `codex exec` or T3: ask in plain words ("use the poteto-mode skill") and the agent loads it. Neon can also be the second-opinion reviewer through T3's `antigravity` provider (allowed on personal plans since Google's FAQ update: unmodified `agy`, no OAuth reuse).
 
+## Known limits
+- **pstack in Antigravity sessions started from T3**: only skills Antigravity lists on its own load (`cross-model`, `setup-pstack`). pstack's explicit-only skills such as `poteto-mode` are linked but cannot be read there (`read_file` is refused by Antigravity's "system protection boundary" rule, whatever the target path). Use pstack from Claude Code or Codex.
+- **Antigravity bypass mode** ignores the `force_ask` confirmation on destructive commands; it only applies in the other permission modes.
+
 ## Effort defaults (Dec 2026 evidence)
 - **Opus 5.5**: medium by default; high for unfamiliar code, infra and migrations; xhigh for hard or unattended work. Avoid max.
 - **GPT-6.3 Astra**: high. Set it per thread in T3 Code and don't change it mid-thread.

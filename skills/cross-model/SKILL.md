@@ -19,7 +19,8 @@ Always set Astra's `reasoningEffort` explicitly: `high`, `xhigh` for hard proble
 
 ## Implementation by Astra
 - For frontend work and large changes, after the design is agreed. Run it in its own worktree.
-- Brief: the agreed design, files in scope and files not to touch, `Done when: <command> passes and <behavior> is observed`, and a time budget.
+- Brief: the agreed design, files in scope and files not to touch, what it may decide on its own, `Done when: <command> passes and <behavior> is observed`, and a time budget.
+- If blocked: change approach within scope; if only part is blocked, finish the rest and report the blocked part with the exact error; ask before delivering a different result than the one requested.
 - Its "done" is a claim: run the checks yourself on its branch and read the diff against the design before reporting.
 
 ## Review seat

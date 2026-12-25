@@ -107,6 +107,17 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((self.L / "skills" / "no-longer-here").is_symlink())
         self.assertFalse((self.S / "no-longer-here").is_symlink())
 
+    def test_auto_compact_window_set_once_and_user_value_kept(self):
+        self.install("--only", "claude")
+        s = json.loads((self.L / "settings.json").read_text())
+        self.assertEqual(s["autoCompactWindow"], 400000)
+        self.install("--only", "claude", "--uninstall")
+        self.assertNotIn("autoCompactWindow", json.loads((self.L / "settings.json").read_text()))
+        (self.L / "settings.json").write_text(json.dumps({"autoCompactWindow": 1000000}))
+        self.install("--only", "claude")
+        self.install("--only", "claude", "--uninstall")
+        self.assertEqual(json.loads((self.L / "settings.json").read_text())["autoCompactWindow"], 1000000)
+
     def test_toml_edge_cases_stay_valid(self):
         cfg = self.C / "config.toml"
         cfg.write_text('  model = "personal"\n[profiles.work]\nmodel = "work"\n')

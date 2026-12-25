@@ -98,6 +98,15 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(sj["entries"], [{"path": "team/skills"}])
         self.assertFalse((t3 / "hooks.json").is_symlink())
 
+    def test_links_to_removed_repo_skills_are_cleaned(self):
+        stale = REPO / "skills" / "no-longer-here"
+        for root in (self.L / "skills", self.S):
+            root.mkdir(parents=True, exist_ok=True)
+            os.symlink(str(stale), str(root / "no-longer-here"))
+        self.install()
+        self.assertFalse((self.L / "skills" / "no-longer-here").is_symlink())
+        self.assertFalse((self.S / "no-longer-here").is_symlink())
+
     def test_toml_edge_cases_stay_valid(self):
         cfg = self.C / "config.toml"
         cfg.write_text('  model = "personal"\n[profiles.work]\nmodel = "work"\n')

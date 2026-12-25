@@ -64,9 +64,9 @@ Removes the managed blocks, hook entries, plugin, skill links, generated agents 
 python3 -m unittest discover -s tests
 ```
 
-## Cross-model work in T3 Code
+## Model roles in T3 Code
 
-In a multi-model session (T3 Code, where `delegate_task` exists), Opus or Neon leads and GPT-6.3 Astra implements: `skills/cross-model` says how to hand agreed work to an Astra worker with an explicit effort and a runnable done check, then verify it, and how to add one reviewer from another vendor to design reviews and pstack `interrogate` panels. A Codex-only session keeps the full pstack (skills in `~/.agents/skills`, `pstack-*` agents, `inherit-parent` roles). pstack skills are explicit-only and a `$poteto-mode` mention typed in a prompt is not resolved by `codex exec` or T3: ask in plain words ("use the poteto-mode skill") and the agent loads it. Neon can also be the second-opinion reviewer through T3's `antigravity` provider (allowed on personal plans since Google's FAQ update: unmodified `agy`, no OAuth reuse).
+One line in `claude/CLAUDE.md` gives the roles when Opus leads in T3 Code: Opus settles the design with you, GPT-6.3 Astra (`high`) builds large agreed work, a second opinion comes from another vendor, small work stays with Opus. T3 Code injects its own delegation mechanics. A Codex-only session keeps the full pstack (skills in `~/.agents/skills`, `pstack-*` agents, `inherit-parent` roles).
 
 ## Known limits
 - **pstack's explicit-only skills** (`poteto-mode`, …) are not listed to the model in Codex or Antigravity: ask in plain words ("use the poteto-mode skill") and the agent loads it from `~/.agents/skills`.

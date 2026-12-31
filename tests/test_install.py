@@ -79,9 +79,23 @@ class InstallTests(unittest.TestCase):
         s = json.loads((self.L / "settings.json").read_text())
         self.assertEqual(s["attribution"], {"commit": "", "pr": ""})
         self.assertIs(s["includeCoAuthoredBy"], False)
+        self.assertIs(s["autoMemoryEnabled"], False)
         self.install("--only", "claude", "--uninstall")
         s = json.loads((self.L / "settings.json").read_text())
         self.assertEqual(s, {"attribution": {"commit": "x", "pr": "y"}})
+
+    def test_codex_memory_tables_set_and_preserve_existing_keys(self):
+        cfg = self.C / "config.toml"
+        cfg.write_text('model = "old"\n\n[features]\ncustom_flag = true\nmemories = true\n\n[tui]\nx = 1\n')
+        self.assertEqual(self.install("--only", "codex").returncode, 0)
+        text = cfg.read_text()
+        self.assertIn("custom_flag = true", text)
+        self.assertIn("memories = false", text)
+        self.assertIn("external_agent_memory_import = false", text)
+        self.assertIn("[memories]", text)
+        self.assertIn("use_memories = false", text)
+        self.assertIn("generate_memories = false", text)
+        self.assertIn("0 change(s)", self.install("--only", "codex").stdout)
 
     def test_antigravity_skills_manifest_and_t3_hooks_link(self):
         cfg = self.home / ".gemini" / "config"

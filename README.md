@@ -13,6 +13,7 @@ Philosophy: trust frontier models, add as little prose as possible, and prefer *
 | pstack | official plugin `pstack@cursor-plugins`, auto-update on | [backnotprop/pstack](https://github.com/backnotprop/pstack) mirror → `~/.agents/skills`, subagents → `~/.codex/agents/pstack-*.toml` | same mirror via `~/.agents/skills` |
 | Own skills (`skills/`) | `~/.claude/skills` | `~/.agents/skills` | `~/.agents/skills`, registered in `~/.gemini/config/skills.json` (T3's Antigravity profile only follows that manifest) |
 | Commit attribution | disabled (`attribution` empty, `includeCoAuthoredBy: false`) | account setting, not local: none seen in practice | none seen |
+| Memory | auto-memory disabled (`autoMemoryEnabled: false`) | `memories`, `external_agent_memory_import`, `use_memories`, `generate_memories` all `false` | none built-in |
 | Hooks | `SessionStart`, `Stop` | `SessionStart`, `UserPromptSubmit`, `Stop` | `Stop`, `PreToolUse` (`~/.gemini/config/hooks.json`, also linked into T3 Code's Antigravity profile, which doesn't link it itself) |
 
 Existing content is never overwritten: instruction files get one block between `agent-config` markers, JSON/TOML settings are merged, and each file is backed up once to `*.agent-config.bak`.

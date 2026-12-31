@@ -1,4 +1,12 @@
 {
   "model": "gpt-6.3-astra",
-  "model_reasoning_effort": "high"
+  "model_reasoning_effort": "high",
+  "features": {
+    "memories": false,
+    "external_agent_memory_import": false
+  },
+  "memories": {
+    "use_memories": false,
+    "generate_memories": false
+  }
 }
